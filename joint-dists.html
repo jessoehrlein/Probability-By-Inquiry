@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Summary – Probability By Inquiry</title>
+<title>8&nbsp; Joint Distributions – Probability By Inquiry</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -108,6 +73,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -120,7 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./summary.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Summary</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./joint-dists.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Joint Distributions</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -201,8 +195,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./summary.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  <a href="./joint-dists.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Joint Distributions</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -216,15 +210,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">8.1</span> Introduction</a></li>
+  <li><a href="#definitions-exercises-and-theorems" id="toc-definitions-exercises-and-theorems" class="nav-link" data-scroll-target="#definitions-exercises-and-theorems"><span class="header-section-number">8.2</span> Definitions, Exercises, and Theorems</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Summary</span></h1>
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Joint Distributions</span></h1>
 </div>
 
 
@@ -241,15 +242,224 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>In summary, this book has no content whatsoever.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+<section id="introduction" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
+<p>In this chapter, you will explore what happens when we want to consider two random variables at once.</p>
+</section>
+<section id="definitions-exercises-and-theorems" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="definitions-exercises-and-theorems"><span class="header-section-number">8.2</span> Definitions, Exercises, and Theorems</h2>
+<p>We’ll start with the case in which both random variables are discrete.</p>
+<div id="nte-jpmf" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.1: Joint Probability Mass Function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>joint probability mass function</strong> <span class="math inline">\(P_{XY}(x,y) = P(X=x, Y=y)\)</span> describes the probability that both <span class="math inline">\(X = x\)</span> <strong>and</strong> <span class="math inline">\(Y=y\)</span>.</p>
+</div>
+</div>
+<div id="nte-jcdf" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.2: Joint Cumulative Distribution Function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The joint cumulative distribution function is defined as <span class="math inline">\(F_{XY}(x,y) = P(X \leq x, Y \leq y)\)</span>.</p>
+</div>
+</div>
+<div id="exr-exjoint" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.1</strong></span> Consider two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with the joint probability mass function shown in the table below. Find the probability <span class="math inline">\(P_{XY}(0,1)\)</span> and the cumulative probability <span class="math inline">\(F_{XY}(1,1)\)</span>.</p>
+<table class="caption-top table">
+<caption>Exercise 7.1 joint PMF table</caption>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(Y=0\)</span></th>
+<th><span class="math inline">\(Y=1\)</span></th>
+<th><span class="math inline">\(Y=2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X = 0\)</span></td>
+<td><span class="math inline">\(\frac{12}{36}\)</span></td>
+<td><span class="math inline">\(\frac{5}{36}\)</span></td>
+<td><span class="math inline">\(\frac{1}{36}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(X = 1\)</span></td>
+<td><span class="math inline">\(\frac{5}{18}\)</span></td>
+<td><span class="math inline">\(\frac{1}{9}\)</span></td>
+<td><span class="math inline">\(\frac{1}{12}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="exr-uvjoint" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.2</strong></span> Consider rolling two fair four-sided dice. Let <span class="math inline">\(U\)</span> be the maximum of the two rolls. Let <span class="math inline">\(V\)</span> be the sum of the two rolls. Find <span class="math inline">\(P_{UV}(4,6)\)</span> and <span class="math inline">\(F_{UV}(3,5)\)</span>.</p>
+</div>
+<div id="nte-marginal" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.3: Marginal PMFs and CDFs
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sometimes we have the joint probability mass function or cumulative distribution function and want to recover the PMF or CDF of the individual variables. Those are then called the <strong>marginal probability mass functions</strong> or <strong>marginal cumulative distribution functions</strong>.</p>
+</div>
+</div>
+<p>As an <strong>example</strong>: Say I want to find the marginal probability mass function for <span class="math inline">\(X\)</span> in <a href="#exr-exjoint" class="quarto-xref">Exercise&nbsp;<span>8.1</span></a>. By summing across the rows, I find that <span class="math display">\[P_X(k) = \begin{cases} \frac{19}{36} &amp; k=0 \\ \frac{17}{36} &amp; k=1 \end{cases}. \]</span></p>
+<div id="exr-marginal" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.3</strong></span> Find <span class="math inline">\(P_Y\)</span>, the marginal probability mass function for <span class="math inline">\(Y\)</span>, in <a href="#exr-exjoint" class="quarto-xref">Exercise&nbsp;<span>8.1</span></a>, and find both <span class="math inline">\(P_U\)</span> and <span class="math inline">\(P_V\)</span> in <a href="#exr-uvjoint" class="quarto-xref">Exercise&nbsp;<span>8.2</span></a>.</p>
+</div>
+<div id="exr-termites" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.4</strong></span> Let <span class="math inline">\(X=1\)</span> if termites are present in a building and <span class="math inline">\(X=0\)</span> otherwise. Let <span class="math inline">\(Y=1\)</span> if a test indicates that termites are present in that building and <span class="math inline">\(Y=0\)</span> if it does not. The joint probabilities of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are:</p>
+<ul>
+<li><p><span class="math inline">\(P(X = 0, Y=0) = 0.9\)</span></p></li>
+<li><p><span class="math inline">\(P(X = 1, Y=0) = 0.01\)</span></p></li>
+<li><p><span class="math inline">\(P(X = 0, Y=1) = 0.05\)</span></p></li>
+<li><p><span class="math inline">\(P(X = 1, Y=1) = 0.04\)</span></p></li>
+</ul>
+<p>Calculate the variance for <span class="math inline">\(Y\)</span>.</p>
+</div>
+<p>The joint probability density function for continuous random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is a little trickier to define, but the mechanics of using it are similar.</p>
+<div id="nte-jpdf" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.4: Joint Probability Distribution Function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For two continuous random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the <strong>joint probability distribution function</strong> <span class="math inline">\(f_{XY}(x,y)\)</span> is the non-negative function such that, for any set <span class="math inline">\(A \subset \mathbb{R}^2\)</span>, <span class="math display">\[P((X,Y)\in A) = \iint_A f_{XY} (x,y) \, dx \, dy.\]</span></p>
+</div>
+</div>
+<p>With discrete random variables, given the joint PMF of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, we summed across values of <span class="math inline">\(Y\)</span> to find the marginal PMF of <span class="math inline">\(X\)</span>. With continuous random variables, we integrate instead.</p>
+<div id="exr-margcont" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.5</strong></span> Consider <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have a joint probability distribution function of <span class="math inline">\(f_{XY}(x,y) = 2e^{-x}e^{-2y}\)</span> with <span class="math inline">\(x,y &gt; 0\)</span>. Find the marginal probability distribution function of <span class="math inline">\(X\)</span> by integrating over all values of <span class="math inline">\(y\)</span>. Then find the marginal probability distribution function of <span class="math inline">\(Y\)</span> by integrating the joint PDF over all values of <span class="math inline">\(x\)</span>.</p>
+</div>
+<div id="exr-margxy" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.6</strong></span> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have a joint PDF of <span class="math inline">\(f_{XY}(x,y) = \frac{6}{7} \left(x^2 + \frac{xy}{2}\right)\)</span> for <span class="math inline">\(0&lt;x&lt;1\)</span> and <span class="math inline">\(0&lt;y&lt;2\)</span>. Find the marginal PDFs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div id="nte-indvars" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We call random variables independent (like we did with events!) if for all <span class="math inline">\(x,y\)</span>, we have that <span class="math inline">\(F_{XY}(x,y) = F_X(x) F_Y(y)\)</span>.</p>
+<p>This is equivalent to <span class="math inline">\(P_{XY}(x,y) = P_X(x) P_Y(y)\)</span> in the discrete case or <span class="math inline">\(f_{XY}(x,y) = f_X(x) f_Y(y)\)</span> in the continuous case.</p>
+</div>
+</div>
+<div id="exr-notind" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.7</strong></span> Find values of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> from <a href="#exr-exjoint" class="quarto-xref">Exercise&nbsp;<span>8.1</span></a> that prove that they are not independent, and find values of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> from <a href="#exr-uvjoint" class="quarto-xref">Exercise&nbsp;<span>8.2</span></a> that prove that they are not independent.</p>
+</div>
+<div id="thm-maxjoint" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.1</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two independent random variables, and let <span class="math inline">\(Z = \max\{X,Y\}\)</span>. Prove that <span class="math inline">\(F_Z(z) = F_X(z) F_Y(z)\)</span> for all <span class="math inline">\(z\)</span>.</p>
+</div>
+<div id="exr-coinbox" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.8</strong></span> A box contains two coins: a regular coin and a biased coin with <span class="math inline">\(P(H)=\frac{2}{3}\)</span>. I choose a coin at random and toss it once. Let <span class="math inline">\(X\)</span> be the Bernoulli random variable associated with this coin toss (<span class="math inline">\(X=1\)</span> if the result of the coin toss is heads and <span class="math inline">\(X=0\)</span> otherwise). Then I take the remaining coin in the box and toss it once. Let <span class="math inline">\(Y\)</span> be the Bernoulli random variable associated with the second coin toss. Find the joint PMF of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent?</p>
+</div>
+<p>If we’re thinking about random variables that are not independent, it’s natural to consider conditional probability.</p>
+<div id="nte-conddist" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.6: Conditional Probability Mass Function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For two discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the conditional probability mass function of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y\)</span> is <span class="math display">\[P_{X|Y}(x_i, y_j) = P(X=x_i|Y=y_j) = \dfrac{P_{XY}(x_i,y_j)}{P_Y(y_j)}.\]</span> This is saying that what we believe about <span class="math inline">\(X\)</span> might change given information about <span class="math inline">\(Y\)</span>.</p>
+</div>
+</div>
+<div id="exr-condxy" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.9</strong></span> Suppose that the joint probability mass function <span class="math inline">\(P_{XY}\)</span> for <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> has <span class="math inline">\(P_{XY}(0,0) = 0.2\)</span>, <span class="math inline">\(P_{XY}(0,1) = 0.3,\)</span> <span class="math inline">\(P_{XY}(1,0) = 0.4\)</span>, and <span class="math inline">\(P_{XY}(1,1) = 0.1\)</span>. Find the conditional probability mass function for <span class="math inline">\(X\)</span> given that <span class="math inline">\(Y=1\)</span>.</p>
+</div>
+<div id="exr-poissonplanes" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.10</strong></span> Suppose small aircraft arrive at the Fitchburg airport according to a Poisson process at a rate of 4 per hour. What is the probability that exactly 5 small aircraft arrive in the first hour, given that exactly 9 small aircraft arrived in the first two hours?</p>
+</div>
+<div id="exr-condcoins" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.11</strong></span> A fair coin is tossed 10 times. Let <span class="math inline">\(X\)</span> be the total number of heads in the ten tosses. Let <span class="math inline">\(Y\)</span> be the number of heads in the first six tosses. Find the conditional distribution of <span class="math inline">\(Y\)</span>, given <span class="math inline">\(X = 7\)</span>. (Bonus: this is a named distribution we’ve seen! Which is it, and with what parameters?)</p>
+</div>
+<p>From there, we can find expectations.</p>
+<div id="exr-expcondxy" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.12</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as given in <a href="#exr-condxy" class="quarto-xref">Exercise&nbsp;<span>8.9</span></a>, find <span class="math inline">\(E[X|Y=1]\)</span>. (Hint: use the conditional probability mass function you found!)</p>
+</div>
+<div id="exr-heneggs" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.13</strong></span> The number of eggs <span class="math inline">\(N\)</span> laid by a hen is a Poisson random variable. Each egg hatches with probability <span class="math inline">\(p\)</span> independently of any other egg. Let <span class="math inline">\(X\)</span> be the number of eggs that hatch into baby chickens. Find the joint PMF of <span class="math inline">\(N\)</span> and <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>We have a parallel to the idea of variance, as well.</p>
+<div id="nte-covariance" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Given two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the <strong>covariance</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(\mathrm{Cov}(X,Y) = E[(X-EX)(Y-EY)]\)</span>.</p>
+</div>
+</div>
+<div id="thm-cov" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.2</strong></span> Prove that <span class="math inline">\(\mathrm{Cov}(X,Y) = E[XY] - (EX)(EY)\)</span>.</p>
+</div>
+<p>Covariance describes the relationship between two variables. It helps think about the sign of the term <span class="math inline">\((X-EX)(Y-EY)\)</span>. If <span class="math inline">\(X\)</span> tends to be higher than its mean when <span class="math inline">\(Y\)</span> is also higher than its mean, then covariance is positive. If <span class="math inline">\(X\)</span> tends to be higher than its mean when <span class="math inline">\(Y\)</span> is lower than its mean, then covariance is negative.</p>
+<div id="exr-indcov" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.14</strong></span> Prove that if two random variables are independent then their covariance is 0, and explain why this makes sense in qualitative terms.</p>
+</div>
+<div id="exr-covxy" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.15</strong></span> Consider the two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> from <a href="#exr-exjoint" class="quarto-xref">Exercise&nbsp;<span>8.1</span></a>. Find <span class="math inline">\(\mathrm{Cov}(X,Y)\)</span>. (Hint: what three expectations do you need to find?)</p>
+</div>
+<div id="exr-covuv" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.16</strong></span> Go back to the scenario from <a href="#exr-uvjoint" class="quarto-xref">Exercise&nbsp;<span>8.2</span></a>: rolling two fair four-sided dice where <span class="math inline">\(U\)</span> is the maximum value of the two rolls and <span class="math inline">\(V\)</span> is the sum of the two rolls. Find <span class="math inline">\(\mathrm{Cov}(U,V)\)</span>.</p>
+</div>
+<div id="thm-varcov" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8.3</strong></span> Prove that <span class="math inline">\(\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2 \mathrm{Cov}(X,Y).\)</span></p>
+</div>
+<div id="exr-contcov" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.17</strong></span> Find the covariance of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as given in <a href="#exr-margxy" class="quarto-xref">Exercise&nbsp;<span>8.6</span></a>. (Note: Find <span class="math inline">\(EX\)</span> and <span class="math inline">\(EY\)</span> using the marginal PDFs you found. Calculating <span class="math inline">\(E[XY]\)</span> requires a double integral, so take as given that <span class="math inline">\(E[XY] = \frac{5}{7}\)</span>.)</p>
+</div>
+<p>The magnitude of covariance depends on the variances of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> themselves, so it’s more difficult to interpret directly than the sign is. We can get information about the strength of the relationship between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> by normalizing the covariance.</p>
+<div id="nte-correlation" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;8.8: Correlation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>correlation</strong> <span class="math inline">\(\rho(X,Y)\)</span> is a normalized version of the covariance, that is, a version that only takes on values between -1 and 1: <span class="math display">\[\rho(X,Y) = \frac{\mathrm{Cov}(X,Y)}{\sqrt{\mathrm{Var}(X) \mathrm{Var}(Y)}}.\]</span></p>
+</div>
+</div>
+<div id="exr-xycorr" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8.18</strong></span> Find the correlation between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> in <a href="#exr-exjoint" class="quarto-xref">Exercise&nbsp;<span>8.1</span></a> above.</p>
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
