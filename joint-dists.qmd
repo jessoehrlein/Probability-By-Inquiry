@@ -1,0 +1,172 @@
+# Joint Distributions
+
+## Introduction
+
+In this chapter, we'll explore what happens when we want to consider two random variables at once.
+
+## Definitions, Exercises, and Theorems
+
+We'll start with the case in which both random variables are discrete.
+
+::: {#nte-jpmf .callout-note}
+## Joint Probability Mass Function
+
+The **joint probability mass function** $P_{XY}(x,y) = P(X=x, Y=y)$ describes the probability that both $X = x$ **and** $Y=y$.
+:::
+
+::: {#nte-jcdf .callout-note}
+## Joint Cumulative Distribution Function
+
+The joint cumulative distribution function is defined as $F_{XY}(x,y) = P(X \leq x, Y \leq y)$.
+:::
+
+::: {#exr-exjoint}
+Consider two random variables $X$ and $Y$ with the joint probability mass function shown in the table below. Find the probability $P_{XY}(0,1)$ and the cumulative probability $F_{XY}(1,1)$.
+
+|         | $Y=0$           | $Y=1$          | $Y=2$          |
+|---------|-----------------|----------------|----------------|
+| $X = 0$ | $\frac{12}{36}$ | $\frac{5}{36}$ | $\frac{1}{36}$ |
+| $X = 1$ | $\frac{5}{18}$  | $\frac{1}{9}$  | $\frac{1}{12}$ |
+
+: Exercise 7.1 joint PMF table
+:::
+
+::: {#exr-uvjoint}
+Consider rolling two fair four-sided dice. Let $U$ be the maximum of the two rolls. Let $V$ be the sum of the two rolls. Find $P_{UV}(4,6)$ and $F_{UV}(3,5)$.
+:::
+
+::: {#nte-marginal .callout-note}
+## Marginal PMFs and CDFs
+
+Sometimes we have the joint probability mass function or cumulative distribution function and want to recover the PMF or CDF of the individual variables. Those are then called the **marginal probability mass functions** or **marginal cumulative distribution functions**.
+:::
+
+As an **example**: Say I want to find the marginal probability mass function for $X$ in @exr-exjoint. By summing across the rows, I find that $$P_X(k) = \begin{cases} \frac{19}{36} & k=0 \\ \frac{17}{36} & k=1 \end{cases}. $$
+
+::: {#exr-marginal}
+Find $P_Y$, the marginal probability mass function for $Y$, in @exr-exjoint, and find both $P_U$ and $P_V$ in @exr-uvjoint.
+:::
+
+::: {#exr-termites}
+Let $X=1$ if termites are present in a building and $X=0$ otherwise. Let $Y=1$ if a test indicates that termites are present in that building and $Y=0$ if it does not. The joint probabilities of $X$ and $Y$ are:
+
+- $P(X = 0, Y=0) = 0.9$
+
+- $P(X = 1, Y=0) = 0.01$
+
+- $P(X = 0, Y=1) = 0.05$
+
+- $P(X = 1, Y=1) = 0.04$
+
+Calculate the variance for $Y$.
+:::
+
+The joint probability density function for continuous random variables $X$ and $Y$ is a little trickier to define, but the mechanics of using it are similar.
+
+::: {#nte-jpdf .callout-note}
+## Joint Probability Distribution Function
+
+For two continuous random variables $X$ and $Y$, the **joint probability distribution function** $f_{XY}(x,y)$ is the non-negative function such that, for any set $A \subset \mathbb{R}^2$, $$P((X,Y)\in A) = \iint_A f_{XY} (x,y) \, dx \, dy.$$
+:::
+
+With discrete random variables, given the joint PMF of $X$ and $Y$, we summed across values of $Y$ to find the marginal PMF of $X$. With continuous random variables, we integrate instead.
+
+::: {#exr-margcont}
+Consider $X$ and $Y$ have a joint probability distribution function of $f_{XY}(x,y) = 2e^{-x}e^{-2y}$ with $x,y > 0$. Find the marginal probability distribution function of $X$ by integrating over all values of $y$. Then find the marginal probability distribution function of $Y$ by integrating the joint PDF over all values of $x$.
+:::
+
+::: {#exr-margxy}
+$X$ and $Y$ have a joint PDF of $f_{XY}(x,y) = \frac{6}{7} \left(x^2 + \frac{xy}{2}\right)$ for $0<x<1$ and $0<y<2$. Find the marginal PDFs of $X$ and $Y$.
+:::
+
+::: {#nte-indvars .callout-note}
+We call random variables independent (like we did with events!) if for all $x,y$, we have that $F_{XY}(x,y) = F_X(x) F_Y(y)$.
+
+This is equivalent to $P_{XY}(x,y) = P_X(x) P_Y(y)$ in the discrete case or $f_{XY}(x,y) = f_X(x) f_Y(y)$ in the continuous case.
+:::
+
+::: {#exr-notind}
+Find values of $X$ and $Y$ from @exr-exjoint that prove that they are not independent, and find values of $U$ and $V$ from @exr-uvjoint that prove that they are not independent.
+:::
+
+::: {#thm-maxjoint}
+Let $X$ and $Y$ be two independent random variables, and let $Z = \max\{X,Y\}$. Prove that $F_Z(z) = F_X(z) F_Y(z)$ for all $z$.
+:::
+
+::: {#exr-coinbox}
+A box contains two coins: a regular coin and a biased coin with $P(H)=\frac{2}{3}$. I choose a coin at random and toss it once. Let $X$ be the Bernoulli random variable associated with this coin toss ($X=1$ if the result of the coin toss is heads and $X=0$ otherwise). Then I take the remaining coin in the box and toss it once. Let $Y$ be the Bernoulli random variable associated with the second coin toss. Find the joint PMF of $X$ and $Y$. Are $X$ and $Y$ independent?
+:::
+
+If we're thinking about random variables that are not independent, it's natural to consider conditional probability.
+
+::: {#nte-conddist .callout-note}
+## Conditional Probability Mass Function
+
+For two discrete random variables $X$ and $Y$, the conditional probability mass function of $X$ given $Y$ is $$P_{X|Y}(x_i, y_j) = P(X=x_i|Y=y_j) = \dfrac{P_{XY}(x_i,y_j)}{P_Y(y_j)}.$$ This is saying that what we believe about $X$ might change given information about $Y$.
+:::
+
+::: {#exr-condxy}
+Suppose that the joint probability mass function $P_{XY}$ for $X$ and $Y$ has $P_{XY}(0,0) = 0.2$, $P_{XY}(0,1) = 0.3,$ $P_{XY}(1,0) = 0.4$, and $P_{XY}(1,1) = 0.1$. Find the conditional probability mass function for $X$ given that $Y=1$.
+:::
+
+::: {#exr-poissonplanes}
+Suppose small aircraft arrive at the Fitchburg airport according to a Poisson process at a rate of 4 per hour. What is the probability that exactly 5 small aircraft arrive in the first hour, given that exactly 9 small aircraft arrived in the first two hours?
+:::
+
+::: {#exr-condcoins}
+A fair coin is tossed 10 times. Let $X$ be the total number of heads in the ten tosses. Let $Y$ be the number of heads in the first six tosses. Find the conditional distribution of $Y$, given $X = 7$. (Bonus: this is a named distribution we've seen! Which is it, and with what parameters?)
+:::
+
+From there, we can find expectations.
+
+::: {#exr-expcondxy}
+For $X$ and $Y$ as given in @exr-condxy, find $E[X|Y=1]$. (Hint: use the conditional probability mass function you found!)
+:::
+
+::: {#exr-heneggs}
+ The number of eggs $N$ laid by a hen is a Poisson random variable. Each egg hatches with probability $p$ independently of any other egg. Let $X$ be the number of eggs that hatch into baby chickens. Find the joint PMF of $N$ and $X$.
+:::
+
+We have a parallel to the idea of variance, as well.
+
+::: {#nte-covariance .callout-note}
+Given two random variables $X$ and $Y$, the **covariance** of $X$ and $Y$ is $\mathrm{Cov}(X,Y) = E[(X-EX)(Y-EY)]$.
+:::
+
+::: {#thm-cov}
+Prove that $\mathrm{Cov}(X,Y) = E[XY] - (EX)(EY)$.
+:::
+
+Covariance describes the relationship between two variables. It helps think about the sign of the term $(X-EX)(Y-EY)$. If $X$ tends to be higher than its mean when $Y$ is also higher than its mean, then covariance is positive. If $X$ tends to be higher than its mean when $Y$ is lower than its mean, then covariance is negative.
+
+::: {#exr-indcov}
+Prove that if two random variables are independent then their covariance is 0, and explain why this makes sense in qualitative terms.
+:::
+
+::: {#exr-covxy}
+Consider the two random variables $X$ and $Y$ from @exr-exjoint. Find $\mathrm{Cov}(X,Y)$. (Hint: what three expectations do you need to find?)
+:::
+
+::: {#exr-covuv}
+Go back to the scenario from @exr-uvjoint: rolling two fair four-sided dice where $U$ is the maximum value of the two rolls and $V$ is the sum of the two rolls. Find $\mathrm{Cov}(U,V)$.
+:::
+
+::: {#thm-varcov}
+Prove that $\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2 \mathrm{Cov}(X,Y).$
+:::
+
+::: {#exr-contcov}
+Find the covariance of $X$ and $Y$ as given in @exr-margxy. (Note: Find $EX$ and $EY$ using the marginal PDFs you found. Calculating $E[XY]$ requires a double integral, so take as given that $E[XY] = \frac{5}{7}$.)
+:::
+
+The magnitude of covariance depends on the variances of $X$ and $Y$ themselves, so it's more difficult to interpret directly than the sign is. We can get information about the strength of the relationship between $X$ and $Y$ by normalizing the covariance.
+
+::: {#nte-correlation .callout-note}
+## Correlation
+
+The **correlation** $\rho(X,Y)$ is a normalized version of the covariance, that is, a version that only takes on values between -1 and 1: $$\rho(X,Y) = \frac{\mathrm{Cov}(X,Y)}{\sqrt{\mathrm{Var}(X) \mathrm{Var}(Y)}}.$$
+:::
+
+::: {#exr-xycorr}
+Find the correlation between $X$ and $Y$ in @exr-exjoint above.
+:::

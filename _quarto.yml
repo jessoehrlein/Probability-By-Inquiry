@@ -15,7 +15,7 @@ book:
     - common-discrete-rvs.qmd
     - practice-discrete-rvs.qmd
     - continuous-rvs.qmd
-    - summary.qmd
+    - joint-dists.qmd
     - references.qmd
 
 bibliography: references.bib

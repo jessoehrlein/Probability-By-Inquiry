@@ -49,7 +49,7 @@ Let $T$ be how late a professor lets out class in minutes. (If $T$ is negative, 
 ::: {#nte-contex .callout-note}
 ## Expectation of a Continuous Random Variable
 
-The **expectation** of a continuous random variable $X$ is \$E\[X\] = \int\_{-\infty}\^{\infty} u f_X(u) du. \$
+The **expectation** of a continuous random variable $X$ is $E[X] = \int_{-\infty}^{\infty} u f_X(u) du.$
 :::
 
 ::: {#exr-expexample}
