@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In this chapter, we'll explore what happens when we want to consider two random variables at once.
+In this chapter, you will explore what happens when we want to consider two random variables at once.
 
 ## Definitions, Exercises, and Theorems
 
